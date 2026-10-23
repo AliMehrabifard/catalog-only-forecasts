@@ -1,0 +1,47 @@
+{
+  "claim": "C-BEFF-002",
+  "background": "Legacy claim (approved_for_manuscript as of 2026-05-20): Geysers b_eff_below drop, Mann-Whitney p~1.4e-6, n=1,327 pre windows (max_mag_24h>=3.5). P5 superposed-epoch test (results/precursor/) found a null on the daily series with a self-baseline anomaly and a matched random-day null. This reconciliation runs the three pre-specified tests to determine mechanistically whether the legacy number reflects pseudo-replication/state-dependence.",
+  "test_1_legacy_replication": {
+    "test": "1_legacy_replication",
+    "method": "Mann-Whitney U, one-sided 'less', raw b_eff_below, pre = windows with max_mag_24h >= 3.5, rest = all other windows",
+    "U": 59814156.5,
+    "p": 6.794428964816976e-07,
+    "n_pre": 1327,
+    "n_rest": 97679,
+    "median_pre": 0.4619668063333549,
+    "median_rest": 0.49320083154910244,
+    "significant_at_0p05": true
+  },
+  "test_2_circular_time_shift_control": {
+    "test": "2_circular_time_shift_control",
+    "method": "observed = median(b_eff_below[pre]) - median(b_eff_below[rest]); null = 2000 circular time-shifts of the pre-mask, offsets drawn Uniform(30, 3621.5) days, wrapped; one-sided p = P(null_stat <= observed_stat)",
+    "observed_stat_median_diff": -0.03123402521574753,
+    "n_shift": 2000,
+    "null_mean": 0.0005565444993170552,
+    "null_std": 0.034495876543292024,
+    "p": 0.1839080459770115,
+    "significant_at_0p05": false,
+    "rng_seed": 20260719
+  },
+  "test_3_daily_self_baseline_anomaly_control": {
+    "test": "3_daily_self_baseline_anomaly_control",
+    "method": "Mann-Whitney U, one-sided 'less', on anomaly = raw b_eff_below minus that window's calendar-day trailing [-30,-21]-day mean computed from the independent DAILY b_eff_below series (daily_features_Geysers.parquet), requiring >=5/10 non-NaN daily baseline points; same pre/rest mask as test 1",
+    "U": 63365965.5,
+    "p": 0.5102873828575898,
+    "n_pre": 1306,
+    "n_rest": 96998,
+    "n_windows_dropped_no_baseline": 702,
+    "median_pre_anomaly": -0.007665254116609732,
+    "median_rest_anomaly": 0.015608640990186107,
+    "min_baseline_nonnan_of_10_required": 5,
+    "significant_at_0p05": false
+  },
+  "decision_rule_result": {
+    "decision": "SEA_NULL_STANDS",
+    "conclusion": "earlier exploratory association explained by pseudo-replication and/or state dependence; does not survive autocorrelation-respecting null or self-baseline anomaly; SEA null stands.",
+    "legacy_significant": true,
+    "control2_significant": false,
+    "control3_significant": false,
+    "survives_both_controls": false
+  }
+}

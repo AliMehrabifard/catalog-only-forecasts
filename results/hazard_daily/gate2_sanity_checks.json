@@ -1,0 +1,50 @@
+{
+  "etas_beats_clim_at_m2.0__etas_monthly_mandated": {
+    "etas_variant": "etas_monthly_p_ge_2p0",
+    "pr_auc_etas": 0.38708,
+    "pr_auc_etas_ci": [
+      0.33106,
+      0.44752
+    ],
+    "pr_auc_clim": 0.38869,
+    "logloss_etas": 0.7809,
+    "logloss_clim": 0.68882,
+    "info_gain_bits_per_day": -0.13283,
+    "point_beats_clim": false,
+    "ci_includes_or_exceeds_clim": true,
+    "PASS": true
+  },
+  "etas_beats_clim_at_m2.0__etas_best": {
+    "etas_variant": "etas_expanding_p_ge_2p0",
+    "pr_auc_etas": 0.43577,
+    "pr_auc_etas_ci": [
+      0.37504,
+      0.50194
+    ],
+    "pr_auc_clim": 0.38869,
+    "logloss_etas": 0.71955,
+    "logloss_clim": 0.68882,
+    "info_gain_bits_per_day": -0.04433,
+    "point_beats_clim": false,
+    "ci_includes_or_exceeds_clim": true,
+    "PASS": true
+  },
+  "dist_calibration_m2.0": {
+    "ece": 0.04896,
+    "PASS": true
+  },
+  "twcrps_point_forecast": {
+    "computed": 0.4,
+    "expected": 0.4,
+    "PASS": true
+  },
+  "crps_cdf_vs_ensemble": {
+    "cdf_mean": 0.256,
+    "ensemble_mean": 0.2672,
+    "n_nan_ensemble": 0,
+    "PASS": true
+  },
+  "dates_sorted_no_dup": {
+    "PASS": true
+  }
+}

@@ -1,0 +1,35 @@
+name: eq_forecast_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy=1.26.*
+  - pandas=2.1.*
+  - scipy=1.11.*
+  - matplotlib=3.8.*
+  - seaborn=0.13.*
+  - scikit-learn=1.4.*
+  - joblib
+  - tqdm
+  - pyarrow          # parquet support
+  - jupyter
+  - jupyterlab
+  - ipykernel
+  - pip:
+    # PyTorch with CUDA 11.8 (compatible with RTX 2060 + driver 581.63)
+    - torch==2.3.1+cu118 --index-url https://download.pytorch.org/whl/cu118
+    - torchvision==0.18.1+cu118 --index-url https://download.pytorch.org/whl/cu118
+    # Gradient boosting
+    - xgboost==2.0.3
+    - lightgbm==4.3.0
+    - catboost==1.2.3
+    # Hyperparameter tuning
+    - optuna==3.6.1
+    - optuna-dashboard
+    # Interpretability
+    - shap==0.45.0
+    # Utilities
+    - pyyaml
+    - rich           # pretty console output

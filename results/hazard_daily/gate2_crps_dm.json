@@ -1,0 +1,94 @@
+{
+  "twCRPS_tail3.0": {
+    "dist_mean": 0.01708933603074217,
+    "etas_mean": 0.018134819488901475,
+    "dist_seed_mean_of_means": 0.017091317167087526,
+    "dist_seed_std_of_means": 3.0856680889659105e-05,
+    "dm": {
+      "mean_diff": -0.0010454834581593126,
+      "n": 548,
+      "hac_lag": 8,
+      "dm_stat": -2.3430772957706574,
+      "p_hac": 0.019125420367442025,
+      "a_better": true,
+      "boot_mean_diff": -0.0010595913987636971,
+      "boot_ci_lo": -0.0018081682025665174,
+      "boot_ci_hi": -0.0001149233290907736,
+      "p_boot": 0.032
+    },
+    "note": "DM on daily twCRPS diff (dist - etas); negative mean_diff => dist better"
+  },
+  "plain_CRPS": {
+    "dist_mean": 0.26710477427459534,
+    "etas_mean": 0.2890955679916152,
+    "dist_seed_mean_of_means": 0.2679079516807474,
+    "dist_seed_std_of_means": 0.0012162420767444387,
+    "dm": {
+      "mean_diff": -0.021990793717019865,
+      "n": 548,
+      "hac_lag": 8,
+      "dm_stat": -5.233469931053984,
+      "p_hac": 1.6635707944523404e-07,
+      "a_better": true,
+      "boot_mean_diff": -0.021853572063005436,
+      "boot_ci_lo": -0.029717422624253524,
+      "boot_ci_hi": -0.014198200314295495,
+      "p_boot": 0.0
+    }
+  },
+  "brier_dm_common_tiers": {
+    "m2p0": {
+      "mean_diff": -0.02628169911322098,
+      "n": 548,
+      "hac_lag": 8,
+      "dm_stat": -3.666943902685743,
+      "p_hac": 0.0002454666185902621,
+      "a_better": true,
+      "boot_mean_diff": -0.026285009244875986,
+      "boot_ci_lo": -0.039938885038048114,
+      "boot_ci_hi": -0.013111425445390559,
+      "p_boot": 0.0
+    },
+    "m2p5": {
+      "mean_diff": -0.018157198655743972,
+      "n": 548,
+      "hac_lag": 8,
+      "dm_stat": -5.728134331499864,
+      "p_hac": 1.0154114882254817e-08,
+      "a_better": true,
+      "boot_mean_diff": -0.018181136729507188,
+      "boot_ci_lo": -0.023764486082315975,
+      "boot_ci_hi": -0.012340622401355802,
+      "p_boot": 0.0
+    },
+    "m3p0": {
+      "mean_diff": -0.007820503220869144,
+      "n": 548,
+      "hac_lag": 8,
+      "dm_stat": -3.277267520718228,
+      "p_hac": 0.0010481700708395714,
+      "a_better": true,
+      "boot_mean_diff": -0.00781360940560365,
+      "boot_ci_lo": -0.01187651020080809,
+      "boot_ci_hi": -0.004379432426383821,
+      "p_boot": 0.0
+    }
+  },
+  "holm_family": {
+    "brier_dm_m2p0": {
+      "p": 0.0,
+      "p_holm": 0.0,
+      "reject": true
+    },
+    "brier_dm_m2p5": {
+      "p": 0.0,
+      "p_holm": 0.0,
+      "reject": true
+    },
+    "twcrps_dm_tail3.0": {
+      "p": 0.032,
+      "p_holm": 0.032,
+      "reject": true
+    }
+  }
+}

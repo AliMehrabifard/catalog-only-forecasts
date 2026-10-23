@@ -1,0 +1,96 @@
+{
+  "catalog": "Geysers",
+  "tail": 3.0,
+  "lam_clim": 30.2158,
+  "b_clim": 0.8904,
+  "common_tiers": [
+    {
+      "tier": 2.0,
+      "n_pos": 213,
+      "pr_dist": 0.4651,
+      "pr_clim": 0.4205,
+      "pr_etas": 0.4358,
+      "pr_diff": 0.0445,
+      "pr_ci": [
+        0.0061,
+        0.0842
+      ],
+      "pr_p": 0.021,
+      "pr_dist_beats_clim_sig": true,
+      "ll_dist": 0.6665,
+      "ll_clim": 0.6681,
+      "dm_ll_p": 0.856,
+      "dm_ll_dist_better": true,
+      "dm_brier_p": 0.897,
+      "dm_brier_dist_better": true
+    },
+    {
+      "tier": 2.5,
+      "n_pos": 65,
+      "pr_dist": 0.1989,
+      "pr_clim": 0.1374,
+      "pr_etas": 0.1471,
+      "pr_diff": 0.0616,
+      "pr_ci": [
+        0.0123,
+        0.1176
+      ],
+      "pr_p": 0.01,
+      "pr_dist_beats_clim_sig": true,
+      "ll_dist": 0.361,
+      "ll_clim": 0.3721,
+      "dm_ll_p": 0.144,
+      "dm_ll_dist_better": true,
+      "dm_brier_p": 0.209,
+      "dm_brier_dist_better": true
+    }
+  ],
+  "twcrps": {
+    "dist": 0.01708933603074217,
+    "clim_gr": 0.02150335024516674,
+    "dm": {
+      "mean_diff": -0.004414014214424576,
+      "n": 548,
+      "hac_lag": 8,
+      "dm_stat": -5.648469341164564,
+      "p_hac": 1.6188271390049636e-08,
+      "a_better": true,
+      "boot_mean_diff": -0.004382662431570108,
+      "boot_ci_lo": -0.005732697605407337,
+      "boot_ci_hi": -0.002755497912311135,
+      "p_boot": 0.0
+    }
+  },
+  "holm": {
+    "twcrps_dist_vs_climGR_tail3.0": {
+      "p": 0.0,
+      "p_holm": 0.0,
+      "reject": true
+    },
+    "prauc_dist_vs_clim_m2p5": {
+      "p": 0.01,
+      "p_holm": 0.04,
+      "reject": true
+    },
+    "prauc_dist_vs_clim_m2p0": {
+      "p": 0.021,
+      "p_holm": 0.063,
+      "reject": false
+    },
+    "logloss_dist_vs_clim_m2p5": {
+      "p": 0.144,
+      "p_holm": 0.288,
+      "reject": false
+    },
+    "logloss_dist_vs_clim_m2p0": {
+      "p": 0.856,
+      "p_holm": 0.856,
+      "reject": false
+    }
+  },
+  "sig_hits": [
+    "PR-AUC dist>clim @M>=2.5",
+    "twCRPS dist>climGR @z>=3.0"
+  ],
+  "branch_letter": "R-A-modest"
+}
