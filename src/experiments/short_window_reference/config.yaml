@@ -1,0 +1,33 @@
+# Short-window rolling references for the forecasting paper (exploratory, added 14 Dec 2026)
+project_root: ../../..          # repository root, relative to this file
+output_dir: results/hazard_daily/short_window   # relative to the repository root
+ridgecrest_start: "2019-07-04T00:00:00"
+seal_last_date: "2019-12-31"
+drop_splits: [purged]     # the paper's scripts drop these rows before building the rolling rate
+windows: [90, 30, 7]          # 90 is the reproduction check
+clamp: [1.0e-6, 0.999999]
+reproduction_check:
+  catalog: SoCal
+  subset: without_RC
+  tier: 3.0
+  model: ML-best
+  d_prauc: -0.0086
+  prauc_ci: [-0.0416, 0.0317]
+catalogs:
+  SoCal:
+    daily_table: results/cache/daily_features_SoCal.parquet
+    predictions: results/hazard_daily/socal_ml/socal_predictions_test.parquet
+    tiers: [3.0, 3.5]
+    subsets: [without_RC, with_RC]
+    models:
+      ML-best: {select_best_of: ["dist_p_ge_{t}", "cb_m{t}_mean"]}
+      ETAS-best: {select_best_of: ["etas_monthly_p_ge_{t}", "etas_quarterly_p_ge_{t}", "etas_expanding_p_ge_{t}"]}
+  Geysers:
+    daily_table: results/cache/daily_features_Geysers.parquet
+    predictions: results/hazard_daily/predictions_test.parquet
+    tiers: [2.0, 2.5, 3.0, 3.5]
+    subsets: [full_test]
+    models:
+      ML-best: {select_best_of: ["dist_p_ge_{t}", "cb_m{t}_mean"]}
+      distributional: {select_best_of: ["dist_p_ge_{t}"]}
+      ETAS-best: {select_best_of: ["etas_monthly_p_ge_{t}", "etas_quarterly_p_ge_{t}", "etas_expanding_p_ge_{t}"]}

@@ -63,6 +63,12 @@ python results/precursor/reconcile_beff.py
 
 The audit scripts in `src/experiments/audit_*.py` are the checks reported in the supplementary material.
 
+The exploratory comparison against rolling 7-day and 30-day rates (Section 5.3 of the paper) runs from its own folder, with its settings in `config.yaml` and its design, written before it was run, in `DESIGN_written_before_running.md`:
+
+```
+python src/experiments/short_window_reference/main.py   # writes results/hazard_daily/short_window
+```
+
 `MANIFEST.sha256` lists a SHA-256 fingerprint for every file.
 
 ## Licence
