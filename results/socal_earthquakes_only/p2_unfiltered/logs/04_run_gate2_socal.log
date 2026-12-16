@@ -1,0 +1,59 @@
+[11:00:43] Loading SoCal daily features + catalog
+[SoCal] Loaded 178,826 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+[11:00:45] 4339 daily rows, 47 features; splits {'train': 3037, 'test': 652, 'val': 650}
+[11:00:45] Split order OK: train<= 2016-06-04 < val <= 2018-03-17 < test [2018-03-19..2019-12-30]
+[11:00:45]   M>=3.0: train pos 1149, val 185, test 238
+[11:00:45]   M>=3.5: train pos 497, val 56, test 99
+[11:00:45]   M>=4.0: train pos 186, val 11, test 29
+[11:00:45] Rolling-ETAS (monthly, alpha=0.4) - fitting refits
+[11:06:03]   22 refits in 318.3s
+[11:06:03]   monthly b range [0.800,0.823] lambda_m0 mean 4.32
+[11:06:03] Rolling-ETAS (quarterly, alpha=0.4) - fitting refits
+[11:07:53]   8 refits in 109.9s
+[11:07:53]   quarterly b range [0.803,0.823] lambda_m0 mean 3.75
+[11:07:53] Rolling-ETAS (single expanding fit @ test start)
+[11:08:18] Baselines: climatology, rolling-90d prevalence, Poisson-GR, SI, clim-CDF
+[11:08:19]   SI: b=0.902 daily_rate_m0=7.02
+[11:08:19] CatBoost binary M>=3.0 (10 seeds, early stop on val)
+[11:08:26]   best iters [56, 61, 53, 68, 52, 46, 47, 59, 53, 45] -> mean 54
+[11:08:26] CatBoost binary M>=3.5 (10 seeds, early stop on val)
+[11:08:49]   best iters [118, 86, 145, 101, 80, 87, 100, 122, 205, 193] -> mean 124
+[11:08:49] CatBoost binary M>=4.0 directional (3 seeds, FROZEN HP, iters=123)
+[11:08:53] CatBoost MultiQuantile distributional (10 seeds, 54 quantiles)
+[11:14:56]   best iters [63, 51, 38, 52, 62, 46, 55, 71, 60, 59]
+[11:14:56] Saved predictions ((652, 64)) to <scratch>\scratchpad\wt_unf\results\hazard_daily\socal_ml
+[11:16:41] Wrote socal_metrics_by_model.csv
+[11:17:00] Wrote socal_gate2_summary.json
+
+==============================================================================
+SoCal ML vs stronger (roll90) climatology - is the Geysers edge universal?
+==============================================================================
+
+[without_RC] M>=3.0  ML=cb_m3p0_mean
+  PR-AUC  ML 0.252 vs clim 0.260  diff -0.009 CI [np.float64(-0.03959), np.float64(0.03106)]  sig=False
+  log-loss ML 0.5883 vs clim 0.5844  DM mean_diff +0.0040 p_boot 0.536 ML-better=False
+  Brier    DM mean_diff +0.00215 p_boot 0.381 ML-better=False
+  vs ETAS (etas_monthly_p_ge_3p0): PR-AUC ML 0.252 vs ETAS 0.285  LL DM p_boot 0.034 ML-better=True
+
+[without_RC] M>=3.5  ML=cb_m3p5_mean
+  PR-AUC  ML 0.080 vs clim 0.086  diff -0.006 CI [np.float64(-0.03049), np.float64(0.02667)]  sig=False
+  log-loss ML 0.2969 vs clim 0.2872  DM mean_diff +0.0097 p_boot 0.092 ML-better=False
+  Brier    DM mean_diff +0.00177 p_boot 0.074 ML-better=False
+  vs ETAS (etas_expanding_p_ge_3p5): PR-AUC ML 0.080 vs ETAS 0.108  LL DM p_boot 0.081 ML-better=True
+
+[with_RC] M>=3.0  ML=cb_m3p0_mean
+  PR-AUC  ML 0.608 vs clim 0.481  diff +0.127 CI [np.float64(0.04196), np.float64(0.18983)]  sig=True
+  log-loss ML 0.5973 vs clim 0.6278  DM mean_diff -0.0304 p_boot 0.044 ML-better=True
+  Brier    DM mean_diff -0.01378 p_boot 0.026 ML-better=True
+  vs ETAS (etas_expanding_p_ge_3p0): PR-AUC ML 0.608 vs ETAS 0.590  LL DM p_boot 0.0 ML-better=True
+
+[with_RC] M>=3.5  ML=cb_m3p5_mean
+  PR-AUC  ML 0.454 vs clim 0.208  diff +0.246 CI [np.float64(0.04621), np.float64(0.38172)]  sig=True
+  log-loss ML 0.3740 vs clim 0.4142  DM mean_diff -0.0402 p_boot 0.106 ML-better=True
+  Brier    DM mean_diff -0.01660 p_boot 0.053 ML-better=True
+  vs ETAS (etas_expanding_p_ge_3p5): PR-AUC ML 0.454 vs ETAS 0.446  LL DM p_boot 0.053 ML-better=True
+
+-- twCRPS (distributional daily-max) --
+  [without_RC] tail>=3.5: dist 0.0337 | clim 0.0353 | etas(expanding) 0.0357  | DM dist<clim p 0.003 dist-better=True
+  [with_RC] tail>=3.5: dist 0.0619 | clim 0.0682 | etas(expanding) 0.0630  | DM dist<clim p 0.001 dist-better=True
+exit 0

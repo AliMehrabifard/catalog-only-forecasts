@@ -1,0 +1,7 @@
+catalog,subset,tier,n_pos,model,model_col,d_prauc,prauc_ci,d_logloss,logloss_ci
+SoCal,without_RC,3.0,125,ML-best,cb_m3p0_mean,-0.0086,"[-0.0416, 0.0317]",0.004,"[-0.0086, 0.0157]"
+SoCal,without_RC,3.0,125,ETAS-best,etas_monthly_p_ge_3p0,0.0245,"[-0.0147, 0.0729]",0.0201,"[-0.0023, 0.0418]"
+SoCal,without_RC,3.5,39,ML-best,dist_p_ge_3p5,0.0114,"[-0.0318, 0.0812]",0.0038,"[-0.0057, 0.0136]"
+SoCal,without_RC,3.5,39,ETAS-best,etas_expanding_p_ge_3p5,0.0227,"[-0.0271, 0.099]",0.0241,"[0.0047, 0.043]"
+Geysers,full_test,2.0,213,ETAS-best,etas_expanding_p_ge_2p0,0.0152,"[-0.0263, 0.0595]",0.0515,"[0.019, 0.0852]"
+Geysers,full_test,2.5,65,ETAS-best,etas_expanding_p_ge_2p5,0.0098,"[-0.021, 0.0487]",0.0473,"[0.0139, 0.0795]"

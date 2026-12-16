@@ -81,6 +81,11 @@ socal_q = socal[socal["forecast_instant"] < "2019-07-04"].reset_index(drop=True)
 
 assert len(socal_q) == 472, f"expected 472 quiescent rows, got {len(socal_q)}"
 
+# southern California panel: the ETAS variant that gate2_c3_equivalence selected as ETAS-best
+SOCAL_ETAS_COL = get_bound("SoCal", "without_RC", 3.0, "ETAS-best")["model_col"]
+SOCAL_ETAS_NAME = {"etas_monthly": "monthly", "etas_quarterly": "quarterly",
+                   "etas_expanding": "single fit"}[SOCAL_ETAS_COL.split("_p_ge_")[0]]
+
 panels_spec = [
     dict(
         title="(a) The Geysers, M≥2.0",
@@ -96,8 +101,8 @@ panels_spec = [
     ),
     dict(
         title="(c) Southern California,\nwithout Ridgecrest, M≥3.0",
-        y=socal_q["y_ge_3p0"], etas_p=socal_q["etas_quarterly_p_ge_3p0"],
-        clim_p=socal_q["roll90_p_ge_3p0"], etas_name="ETAS-best (quarterly)",
+        y=socal_q["y_ge_3p0"], etas_p=socal_q[SOCAL_ETAS_COL],
+        clim_p=socal_q["roll90_p_ge_3p0"], etas_name=f"ETAS-best ({SOCAL_ETAS_NAME})",
         catalog="SoCal", subset="without_RC", tier=3.0, model="ETAS-best",
     ),
 ]

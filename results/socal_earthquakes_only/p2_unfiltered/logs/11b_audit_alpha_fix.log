@@ -1,0 +1,23 @@
+[Geysers] Loaded 140,115 events from 10 file(s)  mag [0.00, 5.01]  2009-10-31 -> 2019-11-06
+[SoCal] Loaded 178,826 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+
+=== SoCal M>=3.0 y_ge_3p0 [without-RC]  pos 125/472 base 0.265 ===
+  variant             alpha    AUC     PR PRclim      LL    LLcs    LLcr   beats?
+  free-alpha(legacy)   0.53  0.447  0.249  0.260  0.6101  0.6069  0.5844       no
+  fixed a=b*ln10       1.88  0.450  0.247  0.260  0.6934  0.6069  0.5844       no
+
+=== SoCal M>=3.0 y_ge_3p0  pos 238/652 base 0.365 ===
+  variant             alpha    AUC     PR PRclim      LL    LLcs    LLcr   beats?
+  free-alpha(legacy)   0.53  0.628  0.524  0.481  0.6440  0.6566  0.6278       no
+  fixed a=b*ln10       1.88  0.617  0.493  0.481  1.0071  0.6566  0.6278       no
+
+=== Geysers M>=2.0 y_ge_2p0  pos 213/548 base 0.389 ===
+  variant             alpha    AUC     PR PRclim      LL    LLcs    LLcr   beats?
+  free-alpha(legacy)   0.73  0.482  0.394  0.421  0.7632  0.6888  0.6681       no
+  fixed a=b*ln10       2.00  0.494  0.419  0.421  0.8153  0.6888  0.6681       no
+
+=== Geysers M>=2.5 y_ge_2p5  pos 65/548 base 0.119 ===
+  variant             alpha    AUC     PR PRclim      LL    LLcs    LLcr   beats?
+  free-alpha(legacy)   0.73  0.527  0.129  0.137  0.4324  0.3730  0.3721       no
+  fixed a=b*ln10       2.00  0.542  0.129  0.137  0.4949  0.3730  0.3721       no
+exit 0

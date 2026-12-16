@@ -1,0 +1,69 @@
+{
+  "test_days": 548,
+  "no_event_rows": [
+    125
+  ],
+  "no_event_dates": [
+    "2018-09-09"
+  ],
+  "socal_test_days": 652,
+  "socal_no_event_days": 0,
+  "censor_value": 0.5,
+  "tail": 3.0,
+  "n_boot": 2000,
+  "dm_seed": 2,
+  "first_run": {
+    "etas_twcrps_by_variant": {
+      "monthly": 0.025282225500434255,
+      "quarterly": 0.023330843071822798,
+      "expanding": 0.022710194986311886
+    },
+    "etas_best_variant": "expanding",
+    "twcrps_dist_mean": 0.0218430608658993,
+    "twcrps_etas_mean": 0.022710194986311886,
+    "twcrps_mean_diff": -0.000867134120412588,
+    "twcrps_dm_p_boot": 0.087,
+    "no_event_days": {
+      "125": {
+        "twcrps_dist": 2.605048479617172,
+        "twcrps_etas": 2.5099493537982394,
+        "crps_dist": 3.4001488891561724
+      }
+    },
+    "crps_check": {
+      "days": 200,
+      "cdf_mean": 0.26669170975262785,
+      "cdf_mean_plain": 0.26669170975262785,
+      "ensemble_mean": 0.26207544267364963,
+      "n_nan_ensemble": 1
+    }
+  },
+  "corrected": {
+    "etas_twcrps_by_variant": {
+      "monthly": 0.020688560373329817,
+      "quarterly": 0.018770489342040782,
+      "expanding": 0.018134819488901475
+    },
+    "etas_best_variant": "expanding",
+    "twcrps_dist_mean": 0.01708933603074217,
+    "twcrps_etas_mean": 0.018134819488901475,
+    "twcrps_mean_diff": -0.0010454834581593126,
+    "twcrps_dm_p_boot": 0.032,
+    "no_event_days": {
+      "125": {
+        "twcrps_dist": 7.269951061496034e-06,
+        "twcrps_etas": 0.002643581217334019,
+        "crps_dist": 1.2141539313355272
+      }
+    },
+    "crps_check": {
+      "days": 200,
+      "cdf_mean": 0.25600940248579634,
+      "cdf_mean_plain": 0.25600940248579634,
+      "ensemble_mean": 0.2672388727650481,
+      "n_nan_ensemble": 0
+    }
+  }
+}
+Wrote <scratch>\scratchpad\wt_filt\results\hazard_daily\scoring_bug_reproduction.json
+exit 0

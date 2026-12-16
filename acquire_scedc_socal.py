@@ -197,11 +197,16 @@ def _maxc_mc(mags, bin_w=0.1):
     return round(float(mc), 2)
 
 
-def qc():
+def qc(memo_path=QC_MEMO, earthquakes_only=True):
+    """Quality memo for the clean catalog. earthquakes_only keeps ComCat type "earthquake" only,
+    with the same filter as the loader (src.data.daily_features.keep_earthquakes)."""
     if not os.path.exists(CLEAN_CSV):
         print("[qc] clean catalog missing; run download first.")
         return
     df = pd.read_csv(CLEAN_CSV)
+    if earthquakes_only:
+        from src.data.daily_features import keep_earthquakes
+        df = keep_earthquakes(df)
     df["time"] = pd.to_datetime(df["time"], utc=True, errors="coerce")
     df = df.dropna(subset=["time", "mag"]).sort_values("time")
     mags = df["mag"].to_numpy(dtype=float)
@@ -267,9 +272,9 @@ def qc():
     lines.append("- Suggested headline threshold: **M>=%.1f**\n"
                  % (conf[-1] if conf else (max(thresholds, key=lambda t: (daily_max >= t).sum()))))
 
-    with open(QC_MEMO, "w", encoding="utf-8") as f:
+    with open(memo_path, "w", encoding="utf-8") as f:
         f.writelines(lines)
-    print("[qc] wrote %s" % QC_MEMO)
+    print("[qc] wrote %s" % memo_path)
     print("".join(lines))
 
 

@@ -1,0 +1,6 @@
+[SoCal] Loaded 178,826 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+Computing features for 35,095 windows (window=200, n_jobs=12) ...
+  Done in 92.5s. Valid windows: 35,095 / 35,095
+  Saved rolling features -> <scratch>\scratchpad\wt_main\results\cache\rolling41_SoCal.parquet  (35,095 rows)
+[SoCal] daily rows: 4,341  ->  <scratch>\scratchpad\wt_main\results\cache\daily_features_SoCal.parquet / .csv
+elapsed 95.1s

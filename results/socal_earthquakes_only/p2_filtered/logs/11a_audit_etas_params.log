@@ -1,0 +1,24 @@
+[SoCal] Earthquakes-only filter removed 7,548 of 178,836 rows: quarry blast 7,369, explosion 149, chemical explosion 21, sonic boom 7, not reported 2
+[SoCal] Loaded 171,279 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+=== (1) Is ETAS P inverted vs recent activity? (SoCal test, all days) ===
+  spearman(ETAS P(M>=3), count>=2.0 last7d) = +0.705  (p=4.6e-99)
+  spearman(ETAS P(M>=3), count>=3.0 last7d) = +0.592  (p=6.2e-63)
+  spearman(ETAS P(M>=3), count>=2.0 last1d) = +0.671  (p=1.7e-86)
+  spearman(ETAS P(M>=3), outcome y) = +0.264  (p=6.7e-12)
+  spearman(naive count>=2.0 last7d, outcome y) = +0.263
+  --> If ETAS P correlates POSITIVELY with recent count but NEGATIVELY with y,
+      the exceedance mapping (fixed-b GR x total-rate) is the inverter, not a code bug.
+  --> If ETAS P correlates NEGATIVELY with recent count, the forecast itself is broken.
+
+=== (2) Fitted single-ETAS parameters on SoCal history windows ===
+  m0=2.0; bounds shown as: fit on last 2000 events strictly before boundary
+  boundary      nfit       mu        K  alpha        c      p  b_MLE  b_aki      dLL
+  2018-01-01    2000   2.7455   0.0062  0.585   0.0033  1.386  1.000  0.814    626.7
+  2018-07-01    2000   3.0829   0.0029  0.528   0.0019  1.370  1.000  0.816    206.1 <-alpha@lowbound
+  2019-01-01    2000   2.9309   0.0001  0.571   0.3081  8.389  1.000  0.817    193.5
+  2019-06-01    2000   3.0988   0.0031  0.554   0.0022  1.384  1.000  0.819    238.2
+
+  Interpretation: healthy tectonic ETAS ~ alpha 0.8-1.5, K>0, p 1.05-1.3, dLL>>0.
+  alpha pinned near 0.5 (lower bound) or K~0 => productivity mis-fit => lambda driven by
+  tiny-event count, not large-event triggering => exceedance ranking degrades/inverts.
+exit 0

@@ -1,0 +1,17 @@
+[SoCal] Loaded 178,826 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+[11:00:45] clim roll90: without-RC PR 0.260 LL 0.5844 | with-RC PR 0.481 LL 0.6278
+
+ alpha |  VAL_LL VAL_PR | noRC_AUC noRC_PR noRC_LL beats_noRC | RC_AUC  RC_PR  RC_LL beats_RC
+   0.4 |  0.5986  0.371 |    0.524   0.285  0.6045      False |  0.670  0.560 0.6250     True
+   0.6 |  0.6052  0.358 |    0.537   0.285  0.6003      False |  0.671  0.565 0.6263     True
+   0.8 |  0.6151  0.340 |    0.450   0.246  0.6162      False |  0.631  0.549 0.6503    False
+   1.0 |  0.6124  0.335 |    0.480   0.249  0.6233      False |  0.641  0.530 0.7170    False
+   1.2 |  0.6163  0.342 |    0.495   0.258  0.6395      False |  0.655  0.557 0.7637    False
+
+VAL-selected alpha* = 0.4 (min val log-loss 0.5986).
+  -> test without-RC: AUC 0.524 PR 0.285 (clim 0.260) LL 0.6045 (clim 0.5844)  CLEARS FROZEN CRITERION (PR&LL): False
+  -> test with-RC:    AUC 0.670 PR 0.560 (clim 0.481) LL 0.6250 (clim 0.6278)  beats clim: True
+
+Verdict: if alpha* does NOT clear without-RC -> R-B (marginal-skill honest null) is firm;
+         ETAS's with-RC PR edge is clustering-driven, reported honestly, not general skill.
+exit 0

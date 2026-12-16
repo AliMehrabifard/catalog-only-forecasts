@@ -1,0 +1,20 @@
+all rows (as in the paper) {
+ "events": 178836,
+ "horizontal_error_median_km": 0.33,
+ "horizontal_error_p90_km": 1.09,
+ "depth_error_median_km": 0.71,
+ "depth_error_p90_km": 31.61,
+ "window_depth_spread_median_km": 4.555569108725632,
+ "depth_error_over_spread_median": 0.16678805221083462,
+ "share_reviewed": 0.8860855756111745
+}
+earthquakes only {
+ "events": 171288,
+ "horizontal_error_median_km": 0.33,
+ "horizontal_error_p90_km": 1.1,
+ "depth_error_median_km": 0.68,
+ "depth_error_p90_km": 4.28,
+ "window_depth_spread_median_km": 4.31625317178855,
+ "depth_error_over_spread_median": 0.167000749553632,
+ "share_reviewed": 0.8814394470132175
+}

@@ -1,0 +1,17 @@
+==========================================================================================
+C3 - Equivalence-style bounds on load-bearing nulls (vs stronger roll90 climatology)
+==========================================================================================
+ catalog     subset  tier  pos     model |  ΔPR-AUC          PR 95% CI | Δlog-loss          LL 95% CI
+   SoCal without_RC   3.0  125   ML-best |  -0.0086 [-0.0416,+0.0317] |   +0.0040 [-0.0086,+0.0157]
+   SoCal without_RC   3.0  125 ETAS-best |  +0.0245 [-0.0147,+0.0729] |   +0.0201 [-0.0023,+0.0418]
+   SoCal without_RC   3.5   39   ML-best |  +0.0114 [-0.0318,+0.0812] |   +0.0038 [-0.0057,+0.0136]
+   SoCal without_RC   3.5   39 ETAS-best |  +0.0227 [-0.0271,+0.0990] |   +0.0241 [+0.0047,+0.0430]
+ Geysers  full_test   2.0  213 ETAS-best |  +0.0152 [-0.0263,+0.0595] |   +0.0515 [+0.0190,+0.0852]
+ Geysers  full_test   2.5   65 ETAS-best |  +0.0098 [-0.0210,+0.0487] |   +0.0473 [+0.0139,+0.0795]
+
+Reading: Δ>0 PR-AUC or Δ<0 log-loss favors the model over climatology. A CI that spans 0
+is an equivalence bound (no detectable advantage), and its edges cap how large any true
+advantage could plausibly be - the forecastability bound.
+
+Saved -> gate2_c3_equivalence_bounds.csv / .json
+exit 0

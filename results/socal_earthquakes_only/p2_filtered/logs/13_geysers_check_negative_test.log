@@ -1,0 +1,11 @@
+=== <scratch>/scratchpad/neg
+hazard_daily/gate2_c3_equivalence_bounds.csv: 2 Geysers rows frozen, 2 rerun, identical as text: False
+0  0.0152  0.0153
+figures/T5_equivalence_bounds.csv: 2 Geysers rows frozen, 2 rerun, identical as text: True
+hazard_daily/short_window/short_window_results.csv: 36 Geysers rows frozen, 36 rerun, identical as text: True
+figures/T5_equivalence_bounds.md: 2 Geysers lines, identical: True
+hazard_daily/gate2_c3_equivalence_bounds.json: Geysers entries identical: True
+precursor/precursor_test_stats.json: Geysers block identical: False
+precursor/precursor_composite_curves.csv: Geysers curves identical: True
+hazard_daily/scoring_bug_reproduction.json: Geysers fields identical: True
+GEYSERS DIFFERENCES FOUND

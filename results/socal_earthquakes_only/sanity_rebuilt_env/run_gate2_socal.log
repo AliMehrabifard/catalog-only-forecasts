@@ -1,0 +1,46 @@
+[10:45:01] Loading SoCal daily features + catalog
+[SoCal] Loaded 178,826 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+[10:45:02] 4339 daily rows, 47 features; splits {'train': 3037, 'test': 652, 'val': 650}
+[10:45:02] Split order OK: train<= 2016-06-04 < val <= 2018-03-17 < test [2018-03-19..2019-12-30]
+[10:45:02]   M>=3.0: train pos 1149, val 185, test 238
+[10:45:02]   M>=3.5: train pos 497, val 56, test 99
+[10:45:02]   M>=4.0: train pos 186, val 11, test 29
+[10:45:02] Rolling-ETAS (monthly, alpha=0.4) - fitting refits
+[10:49:25]   22 refits in 263.0s
+[10:49:25]   monthly b range [0.800,0.823] lambda_m0 mean 4.21
+[10:49:25] Rolling-ETAS (quarterly, alpha=0.4) - fitting refits
+[10:51:20]   8 refits in 114.6s
+[10:51:20]   quarterly b range [0.803,0.823] lambda_m0 mean 3.73
+[10:51:20] Rolling-ETAS (single expanding fit @ test start)
+[10:51:43] Baselines: climatology, rolling-90d prevalence, Poisson-GR, SI, clim-CDF
+[10:51:43]   SI: b=0.902 daily_rate_m0=7.02
+[10:51:43] CatBoost binary M>=3.0 (10 seeds, early stop on val)
+[10:51:49]   best iters [56, 61, 53, 68, 52, 46, 47, 59, 53, 45] -> mean 54
+[10:51:49] CatBoost binary M>=3.5 (10 seeds, early stop on val)
+[10:51:57]   best iters [118, 86, 145, 101, 80, 87, 100, 122, 205, 193] -> mean 124
+[10:51:57] CatBoost binary M>=4.0 directional (3 seeds, FROZEN HP, iters=123)
+[10:51:58] CatBoost MultiQuantile distributional (10 seeds, 54 quantiles)
+[10:54:59]   best iters [63, 51, 38, 52, 62, 46, 55, 71, 60, 59]
+[10:54:59] Saved predictions ((652, 64)) to <scratch>\scratchpad\wt_main\results\hazard_daily\socal_ml
+[10:55:49] Wrote socal_metrics_by_model.csv
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<scratch>\scratchpad\wt_main\src\experiments\run_gate2_socal.py", line 463, in <module>
+    main()
+  File "<scratch>\scratchpad\wt_main\src\experiments\run_gate2_socal.py", line 425, in main
+    tw = [twcrps_block(base_no_idx, "without_RC"), twcrps_block(base_all_idx, "with_RC")]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>\scratchpad\wt_main\src\experiments\run_gate2_socal.py", line 396, in twcrps_block
+    tw_by = {k: twcrps_from_cdf(ymax, GRID, c, weight=TAIL).mean() for k, c in etas_cdfs.items()}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>\scratchpad\wt_main\src\experiments\run_gate2_socal.py", line 396, in <dictcomp>
+    tw_by = {k: twcrps_from_cdf(ymax, GRID, c, weight=TAIL).mean() for k, c in etas_cdfs.items()}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>\scratchpad\wt_main\src\train\gate2_stats.py", line 59, in twcrps_from_cdf
+    return np.trapezoid(integrand, grid, axis=1)
+           ^^^^^^^^^^^^
+  File "<conda>\envs\eq_forecast_env\Lib\site-packages\numpy\__init__.py", line 333, in __getattr__
+    raise AttributeError("module {!r} has no attribute "
+AttributeError: module 'numpy' has no attribute 'trapezoid'
+exit 1

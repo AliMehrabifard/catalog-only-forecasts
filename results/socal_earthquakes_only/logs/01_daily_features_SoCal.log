@@ -1,0 +1,8 @@
+[SoCal] Earthquakes-only filter removed 7,548 of 178,836 rows: quarry blast 7,369, explosion 149, chemical explosion 21, sonic boom 7, not reported 2
+[SoCal] Loaded 171,279 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+Computing features for 34,899 windows (window=200, n_jobs=12) ...
+  Done in 128.0s. Valid windows: 34,899 / 34,899
+  Saved rolling features -> C:\Code\catalog-only-forecast-skill\results\cache\rolling41_SoCal.parquet  (34,899 rows)
+[SoCal] daily rows: 4,341  ->  C:\Code\catalog-only-forecast-skill\results\cache\daily_features_SoCal.parquet / .csv
+elapsed 130.0s
+exit 0  

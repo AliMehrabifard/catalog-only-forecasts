@@ -46,16 +46,34 @@ def _thr_label(thr: float) -> str:
 
 # --- Catalog loaders (SoCal mirrors the Geysers lat/lon -> km projection) ----
 
-def load_socal_catalog(path: str) -> pd.DataFrame:
+def keep_earthquakes(df: pd.DataFrame, *, label: str = "SoCal") -> pd.DataFrame:
+    """Keep only ComCat rows whose event type is "earthquake".
+
+    Quarry blasts, explosions, chemical explosions, sonic booms and events of unreported
+    type are dropped (Ali's decision, 15 Dec 2026). Prints how many rows were removed.
+    """
+    keep = df["type"] == "earthquake"
+    removed = df.loc[~keep, "type"].value_counts()
+    print(f"[{label}] Earthquakes-only filter removed {int((~keep).sum()):,} of {len(df):,} rows"
+          + ("" if removed.empty else ": " + ", ".join(f"{k} {v:,}" for k, v in removed.items())))
+    return df[keep].reset_index(drop=True)
+
+
+def load_socal_catalog(path: str, earthquakes_only: bool = True) -> pd.DataFrame:
     """Load the SCEDC/ComCat SoCal catalog into the unified schema.
 
     Mirrors src.data.loader.load_geysers_catalog exactly: project lat/lon to a
     local km grid using the dataset median as reference so the two catalogs are
     handled identically and are cross-comparable.
 
+    earthquakes_only : keep only rows of ComCat type "earthquake" (default), applied
+                       before duplicate times are dropped.
+
     Returns a DataFrame: datetime (tz-naive UTC), x_km, y_km, z_km, mag.
     """
     df = pd.read_csv(path)
+    if earthquakes_only:
+        df = keep_earthquakes(df)
     # ComCat timestamps: mixed 'Z' and '+00:00'; parse as UTC then drop tz.
     dt = pd.to_datetime(df["time"], utc=True, format="mixed").dt.tz_convert("UTC").dt.tz_localize(None)
     df = df.assign(datetime=dt)
@@ -75,6 +93,7 @@ def load_socal_catalog(path: str) -> pd.DataFrame:
            .dropna(subset=["datetime", "mag"])
            .sort_values("datetime")
            .reset_index(drop=True))
+    assert out.datetime.max() < pd.Timestamp("2020-01-01"), "seal: southern California data from 2020 onward"
     print(f"[SoCal] Loaded {len(out):,} events  mag [{out.mag.min():.2f}, {out.mag.max():.2f}]  "
           f"{out.datetime.min().date()} -> {out.datetime.max().date()}")
     return out

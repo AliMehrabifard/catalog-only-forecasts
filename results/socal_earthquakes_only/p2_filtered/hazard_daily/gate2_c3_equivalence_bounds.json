@@ -1,0 +1,110 @@
+[
+  {
+    "catalog": "SoCal",
+    "subset": "without_RC",
+    "tier": 3.0,
+    "n_pos": 125,
+    "model": "ML-best",
+    "model_col": "cb_m3p0_mean",
+    "d_prauc": -0.0025,
+    "prauc_ci": [
+      -0.0312,
+      0.0279
+    ],
+    "d_logloss": 0.0025,
+    "logloss_ci": [
+      -0.0093,
+      0.013
+    ]
+  },
+  {
+    "catalog": "SoCal",
+    "subset": "without_RC",
+    "tier": 3.0,
+    "n_pos": 125,
+    "model": "ETAS-best",
+    "model_col": "etas_quarterly_p_ge_3p0",
+    "d_prauc": 0.0134,
+    "prauc_ci": [
+      -0.0394,
+      0.0797
+    ],
+    "d_logloss": 0.0175,
+    "logloss_ci": [
+      -0.004,
+      0.0383
+    ]
+  },
+  {
+    "catalog": "SoCal",
+    "subset": "without_RC",
+    "tier": 3.5,
+    "n_pos": 39,
+    "model": "ML-best",
+    "model_col": "dist_p_ge_3p5",
+    "d_prauc": 0.0144,
+    "prauc_ci": [
+      -0.029,
+      0.0846
+    ],
+    "d_logloss": 0.0028,
+    "logloss_ci": [
+      -0.0062,
+      0.0121
+    ]
+  },
+  {
+    "catalog": "SoCal",
+    "subset": "without_RC",
+    "tier": 3.5,
+    "n_pos": 39,
+    "model": "ETAS-best",
+    "model_col": "etas_expanding_p_ge_3p5",
+    "d_prauc": 0.0212,
+    "prauc_ci": [
+      -0.0279,
+      0.0979
+    ],
+    "d_logloss": 0.0244,
+    "logloss_ci": [
+      0.0049,
+      0.0435
+    ]
+  },
+  {
+    "catalog": "Geysers",
+    "subset": "full_test",
+    "tier": 2.0,
+    "n_pos": 213,
+    "model": "ETAS-best",
+    "model_col": "etas_expanding_p_ge_2p0",
+    "d_prauc": 0.0152,
+    "prauc_ci": [
+      -0.0263,
+      0.0595
+    ],
+    "d_logloss": 0.0515,
+    "logloss_ci": [
+      0.019,
+      0.0852
+    ]
+  },
+  {
+    "catalog": "Geysers",
+    "subset": "full_test",
+    "tier": 2.5,
+    "n_pos": 65,
+    "model": "ETAS-best",
+    "model_col": "etas_expanding_p_ge_2p5",
+    "d_prauc": 0.0098,
+    "prauc_ci": [
+      -0.021,
+      0.0487
+    ],
+    "d_logloss": 0.0473,
+    "logloss_ci": [
+      0.0139,
+      0.0795
+    ]
+  }
+]

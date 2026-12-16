@@ -130,6 +130,13 @@ def _panel(ax, ax2, cat: pd.DataFrame, daily: pd.DataFrame, *, name: str,
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shared-axes", action="store_true", help="same magnitude and rate ranges on both panels")
+    ap.add_argument("--log-rate", action="store_true", help="logarithmic monthly-rate axis (with --shared-axes)")
+    ap.add_argument("--log-rate-min", type=float, default=10.0, help="lower end of the logarithmic rate axis")
+    ap.add_argument("--out-dir", default=FIGDIR, help="folder for the PNG and PDF (default: the archived figures folder)")
+    args = ap.parse_args()
     print("Loading Geysers full catalog ...")
     geysers = load_dataset("Geysers", data_root=os.path.join(ROOT, "Data"))
     print("Loading SoCal full catalog ...")
@@ -162,6 +169,18 @@ def main():
     _panel(axes[1], ax2_bot, socal, socal_daily, name="Southern California",
            m0=2.0, regime_kind="ridgecrest")
     axes[1].set_xlabel("Year")
+    if args.shared_axes:   # same magnitude range and same monthly-rate range on both panels (Ali, 15 Dec 2026)
+        lo = min(a.get_ylim()[0] for a in axes); hi = max(a.get_ylim()[1] for a in axes)
+        r_hi = max(a.get_ylim()[1] for a in (ax2_top, ax2_bot))
+        for a in axes:
+            a.set_ylim(lo, hi)
+        for a in (ax2_top, ax2_bot):
+            if args.log_rate:   # logarithmic rate axis, same range on both panels
+                a.set_yscale("log"); a.set_ylim(args.log_rate_min, r_hi * 1.5)
+            else:
+                a.set_ylim(0, r_hi)
+        print(f"shared magnitude axis {lo:.2f} to {hi:.2f}; shared rate axis "
+              f"{args.log_rate_min if args.log_rate else 0} to {r_hi:,.0f} events per month, log scale: {args.log_rate}")
 
     # combined legend per panel (axis handles + twin handles), drawn on the twin axis so the
     # monthly-rate line passes behind it, not through it
@@ -174,8 +193,9 @@ def main():
 
     fig.tight_layout()
 
-    png_path = os.path.join(FIGDIR, "fig1_catalog_timeline.png")
-    pdf_path = os.path.join(FIGDIR, "fig1_catalog_timeline.pdf")
+    os.makedirs(args.out_dir, exist_ok=True)
+    png_path = os.path.join(args.out_dir, "fig1_catalog_timeline.png")
+    pdf_path = os.path.join(args.out_dir, "fig1_catalog_timeline.pdf")
     fig.savefig(png_path)
     fig.savefig(pdf_path)
     plt.close(fig)

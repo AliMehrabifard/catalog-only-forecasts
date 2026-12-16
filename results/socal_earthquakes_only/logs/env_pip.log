@@ -1,0 +1,156 @@
+Looking in indexes: https://download.pytorch.org/whl/cu118
+Collecting torch==2.3.1+cu118
+  Downloading torch-2.3.1%2Bcu118-cp311-cp311-win_amd64.whl (2673.0 MB)
+     ---------------------------------------- 2.7/2.7 GB 9.6 MB/s  0:01:53
+Collecting torchvision==0.18.1+cu118
+  Downloading torchvision-0.18.1%2Bcu118-cp311-cp311-win_amd64.whl (4.9 MB)
+     ---------------------------------------- 4.9/4.9 MB 17.5 MB/s  0:00:00
+Collecting filelock (from torch==2.3.1+cu118)
+  Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Requirement already satisfied: typing-extensions>=4.8.0 in <conda>\envs\eq_forecast_env\Lib\site-packages (from torch==2.3.1+cu118) (4.16.0)
+Collecting sympy (from torch==2.3.1+cu118)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.3.1+cu118)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Requirement already satisfied: jinja2 in <conda>\envs\eq_forecast_env\Lib\site-packages (from torch==2.3.1+cu118) (3.1.6)
+Collecting fsspec (from torch==2.3.1+cu118)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting mkl<=2021.4.0,>=2021.1.1 (from torch==2.3.1+cu118)
+  Downloading mkl-2021.4.0-py2.py3-none-win_amd64.whl.metadata (1.4 kB)
+Requirement already satisfied: numpy in <conda>\envs\eq_forecast_env\Lib\site-packages (from torchvision==0.18.1+cu118) (1.26.4)
+Requirement already satisfied: pillow!=8.3.*,>=5.3.0 in <conda>\envs\eq_forecast_env\Lib\site-packages (from torchvision==0.18.1+cu118) (13.0.0)
+Collecting intel-openmp==2021.* (from mkl<=2021.4.0,>=2021.1.1->torch==2.3.1+cu118)
+  Downloading intel_openmp-2021.4.0-py2.py3-none-win_amd64.whl (3.5 MB)
+     ---------------------------------------- 3.5/3.5 MB 11.0 MB/s  0:00:00
+Collecting tbb==2021.* (from mkl<=2021.4.0,>=2021.1.1->torch==2.3.1+cu118)
+  Downloading tbb-2021.13.1-py3-none-win_amd64.whl.metadata (1.1 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in <conda>\envs\eq_forecast_env\Lib\site-packages (from jinja2->torch==2.3.1+cu118) (3.0.4)
+Collecting mpmath<1.4,>=1.1.0 (from sympy->torch==2.3.1+cu118)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Downloading mkl-2021.4.0-py2.py3-none-win_amd64.whl (228.5 MB)
+   ---------------------------------------- 228.5/228.5 MB 29.0 MB/s  0:00:07
+Downloading tbb-2021.13.1-py3-none-win_amd64.whl (286 kB)
+Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ---------------------------------------- 2.1/2.1 MB 29.1 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ---------------------------------------- 6.3/6.3 MB 22.7 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ---------------------------------------- 536.2/536.2 kB 8.8 MB/s  0:00:00
+Installing collected packages: tbb, mpmath, intel-openmp, sympy, networkx, mkl, fsspec, filelock, torch, torchvision
+  WARNING: The script isympy.exe is installed in '<conda>\envs\eq_forecast_env\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts convert-caffe2-to-onnx.exe, convert-onnx-to-caffe2.exe and torchrun.exe are installed in '<conda>\envs\eq_forecast_env\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+
+Successfully installed filelock-4.2.4 fsspec-2026.9.0 intel-openmp-2021.4.0 mkl-2021.4.0 mpmath-1.3.0 networkx-3.6.1 sympy-1.14.0 tbb-2021.13.1 torch-2.3.1+cu118 torchvision-0.18.1+cu118
+Collecting xgboost==2.0.3
+  Downloading xgboost-2.0.3-py3-none-win_amd64.whl.metadata (2.0 kB)
+Collecting lightgbm==4.3.0
+  Downloading lightgbm-4.3.0-py3-none-win_amd64.whl.metadata (19 kB)
+Collecting catboost==1.2.3
+  Downloading catboost-1.2.3-cp311-cp311-win_amd64.whl.metadata (1.2 kB)
+Collecting optuna==3.6.1
+  Downloading optuna-3.6.1-py3-none-any.whl.metadata (17 kB)
+Collecting optuna-dashboard
+  Downloading optuna_dashboard-0.21.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting shap==0.45.0
+  Downloading shap-0.45.0-cp311-cp311-win_amd64.whl.metadata (25 kB)
+Requirement already satisfied: pyyaml in <conda>\envs\eq_forecast_env\Lib\site-packages (6.0.5)
+Collecting rich
+  Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Requirement already satisfied: numpy in <conda>\envs\eq_forecast_env\Lib\site-packages (from xgboost==2.0.3) (1.26.4)
+Requirement already satisfied: scipy in <conda>\envs\eq_forecast_env\Lib\site-packages (from xgboost==2.0.3) (1.11.4)
+Collecting graphviz (from catboost==1.2.3)
+  Downloading graphviz-0.21-py3-none-any.whl.metadata (12 kB)
+Requirement already satisfied: matplotlib in <conda>\envs\eq_forecast_env\Lib\site-packages (from catboost==1.2.3) (3.8.4)
+Requirement already satisfied: pandas>=0.24 in <conda>\envs\eq_forecast_env\Lib\site-packages (from catboost==1.2.3) (2.1.4)
+Collecting plotly (from catboost==1.2.3)
+  Downloading plotly-7.2.0-py3-none-any.whl.metadata (9.2 kB)
+Requirement already satisfied: six in <conda>\envs\eq_forecast_env\Lib\site-packages (from catboost==1.2.3) (1.17.0)
+Collecting alembic>=1.5.0 (from optuna==3.6.1)
+  Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting colorlog (from optuna==3.6.1)
+  Downloading colorlog-6.12.0-py3-none-any.whl.metadata (11 kB)
+Requirement already satisfied: packaging>=20.0 in <conda>\envs\eq_forecast_env\Lib\site-packages (from optuna==3.6.1) (26.4)
+Collecting sqlalchemy>=1.3.0 (from optuna==3.6.1)
+  Downloading sqlalchemy-2.1.10-cp311-cp311-win_amd64.whl.metadata (9.9 kB)
+Requirement already satisfied: tqdm in <conda>\envs\eq_forecast_env\Lib\site-packages (from optuna==3.6.1) (4.70.1)
+Requirement already satisfied: scikit-learn in <conda>\envs\eq_forecast_env\Lib\site-packages (from shap==0.45.0) (1.4.2)
+Collecting slicer==0.0.7 (from shap==0.45.0)
+  Downloading slicer-0.0.7-py3-none-any.whl.metadata (3.7 kB)
+Collecting numba (from shap==0.45.0)
+  Downloading numba-0.68.1-cp311-cp311-win_amd64.whl.metadata (2.9 kB)
+Requirement already satisfied: cloudpickle in <conda>\envs\eq_forecast_env\Lib\site-packages (from shap==0.45.0) (3.1.3)
+Collecting bottle>=0.13.0 (from optuna-dashboard)
+  Downloading bottle-0.13.5-py2.py3-none-any.whl.metadata (1.6 kB)
+Collecting markdown-it-py>=2.2.0 (from rich)
+  Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in <conda>\envs\eq_forecast_env\Lib\site-packages (from rich) (2.21.0)
+Collecting Mako (from alembic>=1.5.0->optuna==3.6.1)
+  Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+Requirement already satisfied: typing-extensions>=4.12 in <conda>\envs\eq_forecast_env\Lib\site-packages (from alembic>=1.5.0->optuna==3.6.1) (4.16.0)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich)
+  Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: python-dateutil>=2.8.2 in <conda>\envs\eq_forecast_env\Lib\site-packages (from pandas>=0.24->catboost==1.2.3) (4.0.0)
+Requirement already satisfied: pytz>=2020.1 in <conda>\envs\eq_forecast_env\Lib\site-packages (from pandas>=0.24->catboost==1.2.3) (2026.6)
+Requirement already satisfied: tzdata>=2022.1 in <conda>\envs\eq_forecast_env\Lib\site-packages (from pandas>=0.24->catboost==1.2.3) (2026.6)
+Requirement already satisfied: colorama in <conda>\envs\eq_forecast_env\Lib\site-packages (from tqdm->optuna==3.6.1) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in <conda>\envs\eq_forecast_env\Lib\site-packages (from Mako->alembic>=1.5.0->optuna==3.6.1) (3.0.4)
+Requirement already satisfied: contourpy>=1.0.1 in <conda>\envs\eq_forecast_env\Lib\site-packages (from matplotlib->catboost==1.2.3) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in <conda>\envs\eq_forecast_env\Lib\site-packages (from matplotlib->catboost==1.2.3) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in <conda>\envs\eq_forecast_env\Lib\site-packages (from matplotlib->catboost==1.2.3) (4.69.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in <conda>\envs\eq_forecast_env\Lib\site-packages (from matplotlib->catboost==1.2.3) (1.5.1)
+Requirement already satisfied: pillow>=8 in <conda>\envs\eq_forecast_env\Lib\site-packages (from matplotlib->catboost==1.2.3) (13.0.0)
+Requirement already satisfied: pyparsing>=2.3.1 in <conda>\envs\eq_forecast_env\Lib\site-packages (from matplotlib->catboost==1.2.3) (3.3.3)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba->shap==0.45.0)
+  Downloading llvmlite-0.50.0-cp311-cp311-win_amd64.whl.metadata (5.0 kB)
+Requirement already satisfied: narwhals>=1.15.1 in <conda>\envs\eq_forecast_env\Lib\site-packages (from plotly->catboost==1.2.3) (2.31.0)
+Requirement already satisfied: joblib>=1.2.0 in <conda>\envs\eq_forecast_env\Lib\site-packages (from scikit-learn->shap==0.45.0) (1.6.0)
+Requirement already satisfied: threadpoolctl>=2.0.0 in <conda>\envs\eq_forecast_env\Lib\site-packages (from scikit-learn->shap==0.45.0) (3.8.0)
+Downloading xgboost-2.0.3-py3-none-win_amd64.whl (99.8 MB)
+   ---------------------------------------- 99.8/99.8 MB 11.2 MB/s  0:00:08
+Downloading lightgbm-4.3.0-py3-none-win_amd64.whl (1.3 MB)
+   ---------------------------------------- 1.3/1.3 MB 8.6 MB/s  0:00:00
+Downloading catboost-1.2.3-cp311-cp311-win_amd64.whl (101.1 MB)
+   ---------------------------------------- 101.1/101.1 MB 10.5 MB/s  0:00:09
+Downloading optuna-3.6.1-py3-none-any.whl (380 kB)
+Downloading shap-0.45.0-cp311-cp311-win_amd64.whl (453 kB)
+Downloading slicer-0.0.7-py3-none-any.whl (14 kB)
+Downloading optuna_dashboard-0.21.0-py3-none-any.whl (3.9 MB)
+   ---------------------------------------- 3.9/3.9 MB 18.0 MB/s  0:00:00
+Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+Downloading bottle-0.13.5-py2.py3-none-any.whl (104 kB)
+Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading sqlalchemy-2.1.10-cp311-cp311-win_amd64.whl (2.5 MB)
+   ---------------------------------------- 2.5/2.5 MB 12.7 MB/s  0:00:00
+Downloading colorlog-6.12.0-py3-none-any.whl (12 kB)
+Downloading graphviz-0.21-py3-none-any.whl (47 kB)
+Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+Downloading numba-0.68.1-cp311-cp311-win_amd64.whl (2.8 MB)
+   ---------------------------------------- 2.8/2.8 MB 23.6 MB/s  0:00:00
+Downloading llvmlite-0.50.0-cp311-cp311-win_amd64.whl (41.9 MB)
+   ---------------------------------------- 41.9/41.9 MB 31.0 MB/s  0:00:01
+Downloading plotly-7.2.0-py3-none-any.whl (9.7 MB)
+   ---------------------------------------- 9.7/9.7 MB 27.4 MB/s  0:00:00
+Installing collected packages: bottle, sqlalchemy, slicer, plotly, mdurl, Mako, llvmlite, graphviz, colorlog, xgboost, numba, markdown-it-py, lightgbm, alembic, shap, rich, optuna, catboost, optuna-dashboard
+  WARNING: The script bottle.exe is installed in '<conda>\envs\eq_forecast_env\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script plotly_get_chrome.exe is installed in '<conda>\envs\eq_forecast_env\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script mako-render.exe is installed in '<conda>\envs\eq_forecast_env\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script markdown-it.exe is installed in '<conda>\envs\eq_forecast_env\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script alembic.exe is installed in '<conda>\envs\eq_forecast_env\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script optuna.exe is installed in '<conda>\envs\eq_forecast_env\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script optuna-dashboard.exe is installed in '<conda>\envs\eq_forecast_env\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+
+Successfully installed Mako-1.4.3 alembic-1.20.1 bottle-0.13.5 catboost-1.2.3 colorlog-6.12.0 graphviz-0.21 lightgbm-4.3.0 llvmlite-0.50.0 markdown-it-py-4.3.0 mdurl-0.1.2 numba-0.68.1 optuna-3.6.1 optuna-dashboard-0.21.0 plotly-7.2.0 rich-15.0.0 shap-0.45.0 slicer-0.0.7 sqlalchemy-2.1.10 xgboost-2.0.3
+exit 0  

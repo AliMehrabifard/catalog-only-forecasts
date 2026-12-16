@@ -1,0 +1,75 @@
+AUDIT: is the common-tier failure ETAS-specific or task-wide?
+[Geysers] Loaded 140,115 events from 10 file(s)  mag [0.00, 5.01]  2009-10-31 -> 2019-11-06
+[SoCal] Earthquakes-only filter removed 7,548 of 178,836 rows: quarry blast 7,369, explosion 149, chemical explosion 21, sonic boom 7, not reported 2
+[SoCal] Loaded 171,279 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+
+=== Geysers  y_ge_2p0 (M>=2.0)  test pos 213/548  base 0.389 ===
+  predictor                       AUC  PR-AUC  (clim PR-AUC = base = 0.389)
+  max_mag_last_1d               0.579   0.444  <-- beats clim
+  max_mag_last_3d               0.553   0.438  <-- beats clim
+  max_mag_last_7d               0.527   0.421
+  max_mag_last_14d              0.501   0.401
+  count_ge_1.0_last_3d          0.561   0.436  <-- beats clim
+  count_ge_1.0_last_7d          0.561   0.451  <-- beats clim
+  count_ge_1.0_last_14d         0.560   0.443  <-- beats clim
+  count_ge_2.0_last_3d          0.552   0.424  <-- beats clim
+  count_ge_2.0_last_7d          0.565   0.441  <-- beats clim
+  count_ge_2.0_last_14d         0.548   0.431
+  >>> Geysers y_ge_2p0: naive recent-activity BEATS climatology (AUC>0.55) -> task IS predictable; ETAS defect is ETAS-SPECIFIC (bug).
+
+=== Geysers  y_ge_2p5 (M>=2.5)  test pos 65/548  base 0.119 ===
+  predictor                       AUC  PR-AUC  (clim PR-AUC = base = 0.119)
+  max_mag_last_1d               0.589   0.149  <-- beats clim
+  max_mag_last_3d               0.549   0.132
+  max_mag_last_7d               0.562   0.133  <-- beats clim
+  max_mag_last_14d              0.526   0.124
+  count_ge_1.5_last_3d          0.601   0.159  <-- beats clim
+  count_ge_1.5_last_7d          0.592   0.156  <-- beats clim
+  count_ge_1.5_last_14d         0.586   0.167  <-- beats clim
+  count_ge_2.5_last_3d          0.548   0.133
+  count_ge_2.5_last_7d          0.587   0.148  <-- beats clim
+  count_ge_2.5_last_14d         0.594   0.143  <-- beats clim
+  >>> Geysers y_ge_2p5: naive recent-activity BEATS climatology (AUC>0.55) -> task IS predictable; ETAS defect is ETAS-SPECIFIC (bug).
+
+=== SoCal  y_ge_3p0 (M>=3.0)  test pos 125/472  base 0.265  [without-Ridgecrest] ===
+  predictor                       AUC  PR-AUC  (clim PR-AUC = base = 0.265)
+  max_mag_last_1d               0.500   0.267
+  max_mag_last_3d               0.481   0.254
+  max_mag_last_7d               0.525   0.286
+  max_mag_last_14d              0.530   0.282
+  count_ge_2.0_last_3d          0.468   0.261
+  count_ge_2.0_last_7d          0.480   0.278
+  count_ge_2.0_last_14d         0.516   0.280
+  count_ge_3.0_last_3d          0.474   0.252
+  count_ge_3.0_last_7d          0.481   0.256
+  count_ge_3.0_last_14d         0.514   0.281
+  >>> SoCal y_ge_3p0: naive recent-activity ALSO fails (AUC<=0.55) -> little short-term predictability in this daily target at this tier; re-examine the TARGET, not only the ETAS.
+
+=== SoCal  y_ge_3p5 (M>=3.5)  test pos 39/472  base 0.083  [without-Ridgecrest] ===
+  predictor                       AUC  PR-AUC  (clim PR-AUC = base = 0.083)
+  max_mag_last_1d               0.525   0.109
+  max_mag_last_3d               0.547   0.107
+  max_mag_last_7d               0.555   0.104  <-- beats clim
+  max_mag_last_14d              0.574   0.114  <-- beats clim
+  count_ge_2.5_last_3d          0.499   0.083
+  count_ge_2.5_last_7d          0.461   0.081
+  count_ge_2.5_last_14d         0.492   0.089
+  count_ge_3.5_last_3d          0.524   0.086
+  count_ge_3.5_last_7d          0.507   0.084
+  count_ge_3.5_last_14d         0.502   0.082
+  >>> SoCal y_ge_3p5: naive recent-activity BEATS climatology (AUC>0.55) -> task IS predictable; ETAS defect is ETAS-SPECIFIC (bug).
+
+=== SoCal  y_ge_3p0 (M>=3.0)  test pos 238/652  base 0.365 ===
+  predictor                       AUC  PR-AUC  (clim PR-AUC = base = 0.365)
+  max_mag_last_1d               0.608   0.495  <-- beats clim
+  max_mag_last_3d               0.600   0.490  <-- beats clim
+  max_mag_last_7d               0.624   0.512  <-- beats clim
+  max_mag_last_14d              0.616   0.505  <-- beats clim
+  count_ge_2.0_last_3d          0.646   0.594  <-- beats clim
+  count_ge_2.0_last_7d          0.658   0.608  <-- beats clim
+  count_ge_2.0_last_14d         0.672   0.608  <-- beats clim
+  count_ge_3.0_last_3d          0.613   0.522  <-- beats clim
+  count_ge_3.0_last_7d          0.634   0.557  <-- beats clim
+  count_ge_3.0_last_14d         0.651   0.575  <-- beats clim
+  >>> SoCal y_ge_3p0: naive recent-activity BEATS climatology (AUC>0.55) -> task IS predictable; ETAS defect is ETAS-SPECIFIC (bug).
+exit 0

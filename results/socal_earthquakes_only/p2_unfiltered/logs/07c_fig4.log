@@ -1,0 +1,15 @@
+Crossover slope check: -0.04507855058212754 p_boot= 0.259 sig= False
+
+--- Geysers M>=2.5 rolling PR-AUC ---
+{'n_windows': 66, 'n_masked_etas': 0, 'n_masked_dist': 0, 'mean_etas': 0.1548518083006818, 'mean_dist': 0.22408120815810423, 'max_etas': 0.6365740740740741, 'max_dist': 0.4840471318981653}
+
+--- SoCal M>=3.0 rolling PR-AUC ---
+{'n_windows': 81, 'n_masked_etas': 0, 'n_masked_dist': 0, 'mean_etas': 0.411344374757779, 'mean_dist': 0.4101743298191742, 'max_etas': 0.814216651679717, 'max_dist': 0.913739494833949}
+
+Saved -> <scratch>\scratchpad\wt_unf\results\figures\fig4_rolling_skill.png
+Saved -> <scratch>\scratchpad\wt_unf\results\figures\fig4_rolling_skill.pdf
+
+--- Masked-window summary ---
+Geysers M>=2.5:  66 windows, masked(ETAS)=0, masked(dist)=0
+SoCal M>=3.0:    81 windows, masked(ETAS)=0, masked(dist)=0
+exit 0

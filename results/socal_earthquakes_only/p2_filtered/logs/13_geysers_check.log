@@ -1,0 +1,20 @@
+=== C:/Code/catalog-only-forecast-skill/results/socal_earthquakes_only/p2_unfiltered
+hazard_daily/gate2_c3_equivalence_bounds.csv: 2 Geysers rows frozen, 2 rerun, identical as text: True
+figures/T5_equivalence_bounds.csv: 2 Geysers rows frozen, 2 rerun, identical as text: True
+hazard_daily/short_window/short_window_results.csv: 36 Geysers rows frozen, 36 rerun, identical as text: True
+figures/T5_equivalence_bounds.md: 2 Geysers lines, identical: True
+hazard_daily/gate2_c3_equivalence_bounds.json: Geysers entries identical: True
+precursor/precursor_test_stats.json: Geysers block identical: True
+precursor/precursor_composite_curves.csv: Geysers curves identical: True
+hazard_daily/scoring_bug_reproduction.json: Geysers fields identical: True
+ALL GEYSERS VALUES IDENTICAL
+=== C:/Code/catalog-only-forecast-skill/results/socal_earthquakes_only/p2_filtered
+hazard_daily/gate2_c3_equivalence_bounds.csv: 2 Geysers rows frozen, 2 rerun, identical as text: True
+figures/T5_equivalence_bounds.csv: 2 Geysers rows frozen, 2 rerun, identical as text: True
+hazard_daily/short_window/short_window_results.csv: 36 Geysers rows frozen, 36 rerun, identical as text: True
+figures/T5_equivalence_bounds.md: 2 Geysers lines, identical: True
+hazard_daily/gate2_c3_equivalence_bounds.json: Geysers entries identical: True
+precursor/precursor_test_stats.json: Geysers block identical: True
+precursor/precursor_composite_curves.csv: Geysers curves identical: True
+hazard_daily/scoring_bug_reproduction.json: Geysers fields identical: True
+ALL GEYSERS VALUES IDENTICAL

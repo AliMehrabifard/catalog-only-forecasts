@@ -1,0 +1,23 @@
+[SoCal] Loaded 178,826 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+=== (1) Is ETAS P inverted vs recent activity? (SoCal test, all days) ===
+  spearman(ETAS P(M>=3), count>=2.0 last7d) = +0.632  (p=6.8e-74)
+  spearman(ETAS P(M>=3), count>=3.0 last7d) = +0.507  (p=6.7e-44)
+  spearman(ETAS P(M>=3), count>=2.0 last1d) = +0.632  (p=6.7e-74)
+  spearman(ETAS P(M>=3), outcome y) = +0.213  (p=4.0e-08)
+  spearman(naive count>=2.0 last7d, outcome y) = +0.262
+  --> If ETAS P correlates POSITIVELY with recent count but NEGATIVELY with y,
+      the exceedance mapping (fixed-b GR x total-rate) is the inverter, not a code bug.
+  --> If ETAS P correlates NEGATIVELY with recent count, the forecast itself is broken.
+
+=== (2) Fitted single-ETAS parameters on SoCal history windows ===
+  m0=2.0; bounds shown as: fit on last 2000 events strictly before boundary
+  boundary      nfit       mu        K  alpha        c      p  b_MLE  b_aki      dLL
+  2018-01-01    2000   2.7031   0.8179  0.500   0.9415  6.381  1.000  0.816    480.5 <-alpha@lowbound
+  2018-07-01    2000   3.0990   0.0029  0.537   0.0018  1.364  1.000  0.819    207.6 <-alpha@lowbound
+  2019-01-01    2000   3.1051   0.0035  0.569   0.0026  1.377  1.000  0.820    238.8
+  2019-06-01    2000   0.1466   0.0965  0.500   0.1157  1.405  1.000  0.823    -71.7 <-alpha@lowbound
+
+  Interpretation: healthy tectonic ETAS ~ alpha 0.8-1.5, K>0, p 1.05-1.3, dLL>>0.
+  alpha pinned near 0.5 (lower bound) or K~0 => productivity mis-fit => lambda driven by
+  tiny-event count, not large-event triggering => exceedance ranking degrades/inverts.
+exit 0

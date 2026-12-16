@@ -1,0 +1,43 @@
+====================================================================================================
+F2 VERIFICATION -- every plotted value vs source file
+====================================================================================================
+Geysers full                     M>=2.0   roll90_prev(clim)            PR-AUC=0.42054  CI=[0.36429,0.47758]  n_pos=213
+Geysers full                     M>=2.0   etas_expanding(best ETAS)    PR-AUC=0.43577  CI=[0.37685,0.50077]  n_pos=213
+Geysers full                     M>=2.0   distributional               PR-AUC=0.46507  CI=[0.39291,0.53698]  n_pos=213
+Geysers full                     M>=2.0   catboost_binary              PR-AUC=0.44385  CI=[0.37739,0.51297]  n_pos=213
+Geysers full                     M>=2.5   roll90_prev(clim)            PR-AUC=0.13736  CI=[0.10227,0.18160]  n_pos=65
+Geysers full                     M>=2.5   etas_expanding(best ETAS)    PR-AUC=0.14712  CI=[0.11267,0.19973]  n_pos=65
+Geysers full                     M>=2.5   distributional               PR-AUC=0.19893  CI=[0.13330,0.28058]  n_pos=65
+Geysers full                     M>=2.5   catboost_binary              PR-AUC=0.18212  CI=[0.12864,0.27806]  n_pos=65
+SoCal without-RC (quiescent)     M>=3.0   climatology_roll90           PR-AUC=0.26038  CI=[0.21609,0.31579]  n_pos=125
+SoCal without-RC (quiescent)     M>=3.0   rolling_etas_quarterly(best ETAS) PR-AUC=0.27380  CI=[0.22057,0.34823]  n_pos=125
+SoCal without-RC (quiescent)     M>=3.0   distributional               PR-AUC=0.25072  CI=[0.20500,0.30526]  n_pos=125
+SoCal without-RC (quiescent)     M>=3.0   catboost_binary_m3p0         PR-AUC=0.25785  CI=[0.21098,0.31326]  n_pos=125
+SoCal without-RC (quiescent)     M>=3.5   climatology_roll90           PR-AUC=0.08566  CI=[0.05954,0.11877]  n_pos=39
+SoCal without-RC (quiescent)     M>=3.5   etas_expanding(best ETAS)    PR-AUC=0.10682  CI=[0.05685,0.18525]  n_pos=39
+SoCal without-RC (quiescent)     M>=3.5   distributional               PR-AUC=0.10010  CI=[0.05533,0.16778]  n_pos=39
+SoCal without-RC (quiescent)     M>=3.5   catboost_binary_m3p5         PR-AUC=0.07177  CI=[0.05182,0.10157]  n_pos=39
+SoCal with-RC (clustering)       M>=3.0   climatology_roll90           PR-AUC=0.48086  CI=[0.39345,0.57944]  n_pos=238
+SoCal with-RC (clustering)       M>=3.0   rolling_etas_quarterly(best ETAS) PR-AUC=0.61833  CI=[0.50230,0.71501]  n_pos=238
+SoCal with-RC (clustering)       M>=3.0   distributional               PR-AUC=0.60850  CI=[0.48809,0.70691]  n_pos=238
+SoCal with-RC (clustering)       M>=3.0   catboost_binary_m3p0         PR-AUC=0.61133  CI=[0.49044,0.70973]  n_pos=238
+SoCal with-RC (clustering)       M>=3.5   climatology_roll90           PR-AUC=0.20798  CI=[0.15823,0.27182]  n_pos=99
+SoCal with-RC (clustering)       M>=3.5   rolling_etas_quarterly(best ETAS) PR-AUC=0.45657  CI=[0.23702,0.61759]  n_pos=99
+SoCal with-RC (clustering)       M>=3.5   distributional               PR-AUC=0.45662  CI=[0.25340,0.62084]  n_pos=99
+SoCal with-RC (clustering)       M>=3.5   catboost_binary_m3p5         PR-AUC=0.45456  CI=[0.24005,0.62649]  n_pos=99
+twCRPS panel                     The Geysers (z≥3.0) against climatology × GR dist             value=0.01709
+twCRPS panel                     The Geysers (z≥3.0) against climatology × GR climatology x GR value=0.02150
+twCRPS panel                     The Geysers (z≥3.0) against climatology × GR p_boot (block-bootstrap DM) value=0.00000
+twCRPS panel                     The Geysers (z≥3.0) against ETAS-best (single fit) dist             value=0.01709
+twCRPS panel                     The Geysers (z≥3.0) against ETAS-best (single fit) ETAS-best (single fit) value=0.01813
+twCRPS panel                     The Geysers (z≥3.0) against ETAS-best (single fit) p_boot (block-bootstrap DM) value=0.03200
+twCRPS panel                     Southern California, without Ridgecrest (z≥3.5) against climatology dist             value=0.03354
+twCRPS panel                     Southern California, without Ridgecrest (z≥3.5) against climatology climatology (training rate) value=0.03528
+twCRPS panel                     Southern California, without Ridgecrest (z≥3.5) against climatology p_boot (block-bootstrap DM) value=0.00000
+twCRPS panel                     Southern California, with Ridgecrest (z≥3.5) against climatology dist             value=0.06214
+twCRPS panel                     Southern California, with Ridgecrest (z≥3.5) against climatology climatology (training rate) value=0.06819
+twCRPS panel                     Southern California, with Ridgecrest (z≥3.5) against climatology p_boot (block-bootstrap DM) value=0.00000
+
+Saved: <scratch>\scratchpad\wt_filt\results\figures\F2_regime_split.png
+Saved: <scratch>\scratchpad\wt_filt\results\figures\F2_regime_split.pdf
+exit 0

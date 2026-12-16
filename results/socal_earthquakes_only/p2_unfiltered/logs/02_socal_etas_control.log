@@ -1,0 +1,29 @@
+[11:00:43] Loading SoCal daily features + catalog
+[SoCal] Loaded 178,826 events  mag [1.00, 7.20]  2008-01-01 -> 2019-12-31
+[11:00:45] train 3037 / test 652 days; catalog 178826 events; test span 2018-03-19..2019-12-30
+[11:00:45]   M>=3.0: train pos 1149, test pos 238
+[11:00:45]   M>=3.5: train pos 497, test pos 99
+[11:00:45]   M>=4.0: train pos 186, test pos 29
+[11:06:45] rolling-ETAS: 22 refits in 360.0s; b in [0.800,0.823]
+[11:06:45] without-Ridgecrest: 472/652 test days (excluded 180 from 2019-07-04T00:00:00)
+[11:06:45]   M>=3.0 without-RC test pos: 125
+[11:06:45]   M>=3.5 without-RC test pos: 39
+[11:06:45]   M>=4.0 without-RC test pos: 11
+
+========================================================================
+SoCal POSITIVE CONTROL - M>=3.0 WITHOUT-Ridgecrest (frozen criterion)
+========================================================================
+  test pos-days: 125/472  (base rate 0.265)   AUC 0.447
+  PR-AUC   ETAS 0.249 [0.198,0.312]  |  clim-static 0.265  clim-roll90 0.260   -> FAIL
+  log-loss ETAS 0.6101  |  clim-static 0.6069  clim-roll90 0.5844   -> FAIL
+  DM ETAS vs static : mean_d +0.0033  p_boot 0.531  (clim better)
+  DM ETAS vs roll90 : mean_d +0.0258  p_boot 0.020  (clim better)   -> FAIL
+  reliability monotone-increasing: False   -> FAIL
+  reliability curve: 0.27->0.28(79) 0.38->0.33(78) 0.38->0.30(79) 0.39->0.24(78) 0.39->0.20(79) 0.41->0.23(79)
+
+  >>> CONTROL VERDICT: FAIL -> stop and audit ETAS
+
+-- M>=3.5 without-RC (reported, non-gating) --
+  pos 39/472  PR-AUC ETAS 0.076 vs roll90 0.086  LL ETAS 0.3145 vs roll90 0.2871
+[11:07:13] Saved -> <scratch>\scratchpad\wt_unf\results\hazard_daily\socal_control
+exit 0

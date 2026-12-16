@@ -1,0 +1,75 @@
+{
+  "Geysers": {
+    "catalog_kind": "injection-induced",
+    "label_used": "y_ge_3p5",
+    "n_events_raw": 45,
+    "n_events_collapsed": 44,
+    "n_epochs_kept_after_baseline_filter": 43,
+    "n_epochs_dropped_baseline_nan": 1,
+    "n_epochs_used_in_test": 43,
+    "n_epochs_excluded_from_test": 1,
+    "pre_window_mean_anomaly": 0.02160541591737702,
+    "effect_size_b_units": 0.02160541591737702,
+    "frac_epochs_dropping": 0.46511627906976744,
+    "null_mean": -0.004141262043653439,
+    "null_std": 0.25621015817110215,
+    "n_null_draws": 2000,
+    "n_bootstrap": 2000,
+    "one_sided_p_observed_le_null": 0.5667166416791605,
+    "nan_audit": {
+      "n_days_total": 3651,
+      "n_nan_b_eff_below": 0,
+      "n_inf_b_eff_below": 0,
+      "clustered": false,
+      "nan_inf_dates": [],
+      "other_columns_with_nan": {
+        "daily_max_mag": 1,
+        "prev_max_mag": 1,
+        "prev_b_eff_below_mean": 1,
+        "prev_b_eff_below_trend": 6,
+        "prev_moment_rate": 1,
+        "prev_mean_dt": 6,
+        "label_min_event_time": 1,
+        "slope_above": 11,
+        "r2_above": 11,
+        "b_eff_above": 11
+      },
+      "n_extreme_abs_gt_10_finite_but_not_dropped": 19,
+      "handling_rule": "b_eff_below is a rolling-window (n_window=200 prior events) snapshot feature, not a per-calendar-day aggregate, so ordinary zero-event calendar days do not by themselves produce NaN in this column (confirmed: 0 NaN / 0 Inf in both catalogs). Handling rule applied downstream regardless, as a defensive measure: (1) all reductions (composite mean, baseline, pre-window mean) use nan-aware numpy functions (nanmean); (2) any epoch-day whose lag falls outside the catalog's date range (only possible for events within 30 days of the catalog start or 10 days of its end) is recorded as NaN and EXCLUDED from the composite mean and from the test statistic at that lag, rather than forward-filled; (3) an epoch is dropped entirely from the analysis if fewer than 5/10 of its baseline-window points are non-NaN (baseline undefined); (4) an epoch is excluded from the pre-window significance test if fewer than 4/7 of its pre-window points are non-NaN. A final assertion confirms zero NaN reaches the reported test statistics."
+    }
+  },
+  "SoCal": {
+    "catalog_kind": "tectonic",
+    "label_used": "y_ge_4p0",
+    "n_events_raw": 226,
+    "n_events_collapsed": 178,
+    "n_epochs_kept_after_baseline_filter": 175,
+    "n_epochs_dropped_baseline_nan": 3,
+    "n_epochs_used_in_test": 175,
+    "n_epochs_excluded_from_test": 3,
+    "pre_window_mean_anomaly": 0.017543529678412828,
+    "effect_size_b_units": 0.017543529678412828,
+    "frac_epochs_dropping": 0.4685714285714286,
+    "null_mean": 0.0023439978782893783,
+    "null_std": 0.0505714361764798,
+    "n_null_draws": 2000,
+    "n_bootstrap": 2000,
+    "one_sided_p_observed_le_null": 0.6261869065467266,
+    "nan_audit": {
+      "n_days_total": 4341,
+      "n_nan_b_eff_below": 0,
+      "n_inf_b_eff_below": 0,
+      "clustered": false,
+      "nan_inf_dates": [],
+      "other_columns_with_nan": {
+        "prev_max_mag": 148,
+        "prev_b_eff_below_mean": 148,
+        "prev_b_eff_below_trend": 566,
+        "prev_moment_rate": 148,
+        "prev_mean_dt": 566
+      },
+      "n_extreme_abs_gt_10_finite_but_not_dropped": 9,
+      "handling_rule": "b_eff_below is a rolling-window (n_window=200 prior events) snapshot feature, not a per-calendar-day aggregate, so ordinary zero-event calendar days do not by themselves produce NaN in this column (confirmed: 0 NaN / 0 Inf in both catalogs). Handling rule applied downstream regardless, as a defensive measure: (1) all reductions (composite mean, baseline, pre-window mean) use nan-aware numpy functions (nanmean); (2) any epoch-day whose lag falls outside the catalog's date range (only possible for events within 30 days of the catalog start or 10 days of its end) is recorded as NaN and EXCLUDED from the composite mean and from the test statistic at that lag, rather than forward-filled; (3) an epoch is dropped entirely from the analysis if fewer than 5/10 of its baseline-window points are non-NaN (baseline undefined); (4) an epoch is excluded from the pre-window significance test if fewer than 4/7 of its pre-window points are non-NaN. A final assertion confirms zero NaN reaches the reported test statistics."
+    }
+  }
+}
