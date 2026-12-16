@@ -1,6 +1,6 @@
-# Catalog-only forecast skill for daily large-event exceedance
+# Do catalog-only earthquake forecasts beat the recent event rate?
 
-Code and frozen results for the paper "Bounding Catalog-Only Forecast Skill for Daily Large-Event Exceedance" (Ali Mehrabifard and Zahra Yousefabadi, submitted to Geoenergy Science and Engineering, 2026).
+Code and frozen results for the paper "Do Catalog-Only Earthquake Forecasts Beat the Recent Event Rate? ETAS and Machine Learning at The Geysers and in Southern California" (Ali Mehrabifard and Zahra Yousefabadi, submitted to Geoenergy Science and Engineering, 2026).
 
 The study compares a rolling ETAS model, CatBoost classifiers and simple base rates for the chance that the largest earthquake of the next day exceeds a magnitude threshold, at The Geysers geothermal field and in southern California, 2008 to 2019. The folder layout is the one the results were produced with.
 
